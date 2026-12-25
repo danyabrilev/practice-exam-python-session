@@ -1,9 +1,19 @@
+import os
+import tempfile
+from datetime import datetime, timedelta
+
+from database.database_manager import DatabaseManager
+from controllers.user_controller import UserController
+from controllers.project_controller import ProjectController
+from controllers.task_controller import TaskController
+
 class TestUserController:
     """Тесты для UserController"""
 
     def setup_method(self):
         """Настройка перед каждым тестом"""
         self.temp_db = tempfile.NamedTemporaryFile(delete=False, suffix=".db")
+        self.temp_db.close()
         self.db_manager = DatabaseManager(self.temp_db.name)
         self.db_manager.create_tables()
         self.controller = UserController(self.db_manager)

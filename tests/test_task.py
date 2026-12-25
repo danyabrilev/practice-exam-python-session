@@ -5,6 +5,9 @@ from datetime import datetime, timedelta
 import tempfile
 from database.database_manager import DatabaseManager
 
+from models.project import Project
+from models.user import User
+
 # Добавляем путь к модулям проекта
 sys.path.append(os.path.join(os.path.dirname(__file__), ".."))
 
@@ -19,6 +22,7 @@ class TestTaskController:
     def setup_method(self):
         """Настройка перед каждым тестом"""
         self.temp_db = tempfile.NamedTemporaryFile(delete=False, suffix=".db")
+        self.temp_db.close()
         self.db_manager = DatabaseManager(self.temp_db.name)
         self.db_manager.create_tables()
         self.controller = TaskController(self.db_manager)
